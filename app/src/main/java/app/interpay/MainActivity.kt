@@ -9,7 +9,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import app.interpay.revolut.RevolutHandoff
-import app.interpay.scan.BarcodeScan
 import app.interpay.storage.QrImageStore
 import app.interpay.ui.InterPayApp
 import app.interpay.ui.InterPayTheme
@@ -26,7 +25,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) {
             // A cold start: drop any QR image left behind if the app was killed while in Revolut.
             store.delete()
-            handleSharedImage(intent)
+            handleIncomingFile(intent)
         }
 
         val handoff = RevolutHandoff(applicationContext, store)
@@ -39,7 +38,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        handleSharedImage(intent)
+        handleIncomingFile(intent)
     }
 
     override fun onStart() {
@@ -48,15 +47,24 @@ class MainActivity : ComponentActivity() {
         if (viewModel.consumeImageCleanup()) store.delete()
     }
 
-    /** A picture shared to InterPay is scanned as if it had been chosen in the app. */
-    private fun handleSharedImage(intent: Intent?) {
-        if (intent?.action != Intent.ACTION_SEND || intent.type?.startsWith("image/") != true) return
-        val uri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
-        } else {
-            @Suppress("DEPRECATION")
-            intent.getParcelableExtra(Intent.EXTRA_STREAM)
+    /**
+     * A picture or PDF sent to InterPay is read as if it had been chosen in the app. It arrives either
+     * shared (an attachment in EXTRA_STREAM) or opened (the file in the intent's data), for example when
+     * the user taps a PDF in an email and picks InterPay.
+     */
+    private fun handleIncomingFile(intent: Intent?) {
+        val type = intent?.type ?: return
+        if (!type.startsWith("image/") && type != "application/pdf") return
+        val uri = when (intent.action) {
+            Intent.ACTION_SEND -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+            } else {
+                @Suppress("DEPRECATION")
+                intent.getParcelableExtra(Intent.EXTRA_STREAM)
+            }
+            Intent.ACTION_VIEW -> intent.data
+            else -> null
         } ?: return
-        BarcodeScan.scanImage(applicationContext, uri, viewModel::onImageResult)
+        viewModel.importFile(applicationContext, uri)
     }
 }

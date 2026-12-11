@@ -58,8 +58,9 @@ fun InterPayApp(viewModel: MainViewModel, handoff: RevolutHandoff) {
     if (form == null) {
         ScanScreen(
             notice = state.notice,
-            onCodes = viewModel::onCodes,
-            onImageResult = viewModel::onImageResult,
+            busy = state.busy,
+            onCameraCodes = viewModel::onCameraCodes,
+            onFilePicked = { uri -> viewModel.importFile(context, uri) },
             onNoticeShown = { viewModel.showNotice(null) },
         )
     } else {

@@ -13,7 +13,9 @@ Revolut has no deep link that accepts an IBAN, amount or reference (see
 Its QR scanner does read EPC QR codes and continues to a transfer with amount and reference filled in, and the
 scanner has an upload button. So InterPay:
 
-1. Reads a UPN QR or HUB3 PDF417 code with the camera, a picture, or a picture shared to the app.
+1. Reads a UPN QR or HUB3 PDF417 code with the camera, or from a PDF or picture you choose or share to the app
+   (PDFs are rendered page by page with `PdfRenderer` and scanned until a payment code is found).
+   InterPay is also offered when you open a PDF, such as an email attachment, and when you share a PDF or picture to it.
 2. Parses it (`parser/`), validates the IBAN, and lets you correct any field.
 3. Builds an EPC QR, version 002 (`epc/`), and saves it as one image in Pictures/InterPay (`storage/`).
 4. Opens `revolut://app/payments-qr-scan`. In Revolut you tap upload and pick that image.
@@ -65,7 +67,7 @@ Library versions are pinned to the newest ones that build with compileSdk 36: Co
 adb pair 192.168.88.101:34037
 ```
 ```bash
-adb connect 192.168.88.101:39993
+adb connect 192.168.88.101:46749
 $device = adb devices | Select-String '^192.168.88.101:\d+\s+device$' | ForEach-Object { ($_.Line -split '\s+')[0] } | Select-Object -First 1
 echo "Selected device $device"
 ```

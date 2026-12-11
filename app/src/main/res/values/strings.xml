@@ -3,9 +3,10 @@
 
     <!-- Scan screen -->
     <string name="scan_title">Scan payment code</string>
-    <string name="scan_hint">Point the camera at a Slovenian UPN QR code or a Croatian HUB3 barcode.</string>
-    <string name="scan_choose_image">Choose image</string>
-    <string name="camera_permission_needed">Camera access is needed to scan payment codes. You can also choose a picture or screenshot instead.</string>
+    <string name="scan_hint">Point the camera at a Slovenian UPN QR code or a Croatian HUB3 barcode, or choose a PDF or picture of the bill.</string>
+    <string name="scan_choose_file">Choose PDF or image</string>
+    <string name="reading_file">Reading the file…</string>
+    <string name="camera_permission_needed">Camera access is needed to scan payment codes. You can also choose a PDF or picture of the bill instead.</string>
     <string name="camera_allow">Allow camera</string>
 
     <!-- Review screen -->
@@ -36,8 +37,8 @@
     <string name="notice_malformed">The code is damaged or incomplete.</string>
     <string name="notice_invalid_iban">The IBAN in this code is not valid.</string>
     <string name="notice_unsupported_currency">Only payments in euro are supported.</string>
-    <string name="notice_no_code_in_image">No payment code found in this image.</string>
-    <string name="notice_image_unreadable">This image could not be read.</string>
+    <string name="notice_no_code_found">No payment code found in this file.</string>
+    <string name="notice_file_unreadable">This file could not be read. A password-protected or damaged PDF cannot be opened.</string>
     <string name="notice_revolut_missing">Revolut is not installed.</string>
     <string name="notice_save_failed">The QR image could not be saved.</string>
 </resources>
