@@ -3,10 +3,15 @@
 
     <!-- Scan screen -->
     <string name="scan_title">Scan payment code</string>
-    <string name="scan_hint">Point the camera at a Slovenian UPN QR code or a Croatian HUB3 barcode, or choose a PDF or picture of the bill.</string>
-    <string name="scan_choose_file">Choose PDF or image</string>
+    <string name="scan_subtitle">Scan a payment code from a bill or invoice</string>
+    <string name="scan_frame_hint">Position the QR code or barcode inside the frame</string>
+    <string name="import_title">Or import from your device</string>
+    <string name="import_gallery">From gallery</string>
+    <string name="import_pdf">From PDF</string>
+    <string name="torch_on">Turn on the flashlight</string>
+    <string name="torch_off">Turn off the flashlight</string>
     <string name="reading_file">Reading the file…</string>
-    <string name="camera_permission_needed">Camera access is needed to scan payment codes. You can also choose a PDF or picture of the bill instead.</string>
+    <string name="camera_permission_needed">Camera access is needed to scan payment codes. You can also import a picture or PDF of the bill instead.</string>
     <string name="camera_allow">Allow camera</string>
 
     <!-- Review screen -->

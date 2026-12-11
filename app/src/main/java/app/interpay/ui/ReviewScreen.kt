@@ -22,12 +22,10 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.AccountBalance
@@ -59,9 +57,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -93,7 +89,6 @@ private val MAX_QR_SIZE = 240.dp
 
 /** Below this the QR preview is too small to be useful, so only the instructions are shown. */
 private val MIN_QR_SIZE = 96.dp
-private val WAVE_HEIGHT = 36.dp
 private const val COPIED_MILLIS = 1_500L
 
 private enum class Field { NAME, IBAN, REFERENCE, AMOUNT, DESCRIPTION }
@@ -281,74 +276,33 @@ fun ReviewScreen(
     }
 }
 
-/** EU-blue header with a wave at the bottom edge and a thin EU-yellow stripe along it. */
+/** The shared wave header, with an EU-yellow chip naming the code that was read. */
 @Composable
 private fun Header(format: CodeFormat, onBack: () -> Unit) {
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .drawBehind {
-                val wave = WAVE_HEIGHT.toPx()
-                val stripe = 9.dp.toPx()
-                fun bottomEdge(rightDrop: Float) = Path().apply {
-                    moveTo(0f, 0f)
-                    lineTo(size.width, 0f)
-                    lineTo(size.width, size.height - wave + rightDrop)
-                    cubicTo(
-                        size.width * 0.6f, size.height - wave + rightDrop,
-                        size.width * 0.4f, size.height,
-                        0f, size.height,
-                    )
-                    close()
-                }
-                // The yellow reaches lower on the right only, so it shows as a stripe that thins out to the left.
-                drawPath(bottomEdge(rightDrop = stripe), EuColors.Yellow)
-                drawPath(bottomEdge(rightDrop = 0f), EuColors.Blue)
-            },
+    WaveHeader(
+        title = stringResource(R.string.review_title),
+        subtitle = stringResource(R.string.review_subtitle),
+        onBack = onBack,
     ) {
-        Column(Modifier.statusBarsPadding().padding(start = 4.dp, end = 16.dp, top = 4.dp, bottom = WAVE_HEIGHT)) {
-            Row(verticalAlignment = Alignment.Top) {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        Icons.AutoMirrored.Outlined.ArrowBack,
-                        contentDescription = stringResource(R.string.back),
-                        tint = Color.White,
-                    )
-                }
-                Column(Modifier.padding(top = 4.dp)) {
-                    Text(
-                        stringResource(R.string.review_title),
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White,
-                    )
-                    Text(
-                        stringResource(R.string.review_subtitle),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White.copy(alpha = 0.88f),
-                    )
-                }
-            }
-            Spacer(Modifier.height(10.dp))
-            // EU-yellow chip naming the code that was read, with the country's flag. Dark text: yellow cannot carry white.
-            Surface(
-                color = EuColors.Yellow,
-                contentColor = Color(0xFF1A1A1A),
-                shape = RoundedCornerShape(50),
-                modifier = Modifier.padding(start = 12.dp),
+        Spacer(Modifier.height(10.dp))
+        // Dark text: yellow cannot carry white.
+        Surface(
+            color = EuColors.Yellow,
+            contentColor = Color(0xFF1A1A1A),
+            shape = RoundedCornerShape(50),
+            modifier = Modifier.padding(start = 12.dp),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
-                ) {
-                    Text(flagEmoji(if (format == CodeFormat.UPN_QR) "SI" else "HR"))
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        stringResource(if (format == CodeFormat.UPN_QR) R.string.source_upn else R.string.source_hub3),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                    )
-                }
+                Text(flagEmoji(if (format == CodeFormat.UPN_QR) "SI" else "HR"))
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    stringResource(if (format == CodeFormat.UPN_QR) R.string.source_upn else R.string.source_hub3),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                )
             }
         }
     }

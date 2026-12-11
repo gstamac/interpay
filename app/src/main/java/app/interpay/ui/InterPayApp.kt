@@ -4,6 +4,7 @@ import android.Manifest
 import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
@@ -23,6 +24,7 @@ import kotlinx.coroutines.withContext
 fun InterPayApp(viewModel: MainViewModel, handoff: RevolutHandoff) {
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
+    val activity = LocalActivity.current
     val scope = rememberCoroutineScope()
 
     fun hand() {
@@ -62,6 +64,7 @@ fun InterPayApp(viewModel: MainViewModel, handoff: RevolutHandoff) {
             onCameraCodes = viewModel::onCameraCodes,
             onFilePicked = { uri -> viewModel.importFile(context, uri) },
             onNoticeShown = { viewModel.showNotice(null) },
+            onBack = { activity?.finish() },
         )
     } else {
         BackHandler(onBack = viewModel::backToScanner)

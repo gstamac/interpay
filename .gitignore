@@ -16,3 +16,6 @@ research/*.apk
 
 # Real payment codes used for local testing contain personal data
 examples/
+
+# Design screenshots made with real bills contain personal data
+docs/*.png
