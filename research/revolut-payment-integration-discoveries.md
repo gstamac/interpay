@@ -142,6 +142,53 @@ N26, Vivid and bunq should accept the EPC image InterPay generates. Wise and Tra
 
 Sources: [mobiFlip on N26](https://www.mobiflip.de/shortnews/n26-qr-codes-als-bild-importieren/amp/), [GIGA on Trade Republic](https://www.giga.de/tech/neue-funktion-bei-trade-republic-darauf-haben-viele-kunden-gewartet--01M5YFKD8FH3YS08VG1GZ28BTM), [Wise blog](https://wise.com/gb/blog/upload-screenshot-invoice), [bunq help](https://help.bunq.com/articles/how-do-i-scan-or-upload-an-invoice), [Vivid help](https://help-business.vivid.money/en/articles/14638872-pay-by-scanning-a-qr-code).
 
+## Other European payment codes
+
+Overview from general knowledge, not checked against current specifications. An EPC QR can only carry euro
+transfers to an IBAN, so only euro formats can be converted by InterPay.
+
+| Group | Codes |
+|---|---|
+| Already read by Revolut | EPC QR (`BCD`; GiroCode, common in DE, AT, NL, BE, FI); Swiss QR-bill (`SPC`; CH, LI) |
+| Euro, convertible to EPC | UPN QR (SI, done); HUB3 PDF417 (HR, done); **PAY by square** (SK: QR with compressed, base32 data); **Finnish virtual barcode** (Code 128 or a 54-digit number with IBAN, amount, reference and due date) |
+| Other currencies, not convertible | SPAYD / QR Platba (CZ, CZK); MNB QR (HU, HUF); Polish bank QR (PLN); Swedish payment QR and Bankgiro (SEK); NBS IPS QR (RS, RSD) |
+| Not a plain IBAN transfer | pagoPA and CBILL (IT); Multibanco references (PT); Wero, Bizum, BLIK, Swish, Payconiq, iDEAL QR; tax QR codes on receipts (for example ATCUD in PT) |
+
+### Existing apps for the Slovak and Finnish codes (web research, December 2026)
+
+No app was found that reads either code and hands the payment to Revolut or another app. The Play Store could not be
+searched directly, so a small app may have been missed.
+
+- **PAY by square (SK).** The official "by square" app scans and archives codes but does not convert or hand them
+  off. Open-source libraries decode the format (`xseman/bysquare` with a CLI, `matusf/pay-by-square`, a Python
+  package), so a Kotlin port is feasible. No evidence that Revolut reads it.
+- **Finnish virtual barcode.** Finnish banks (OP, Nordea) read it in their own apps or accept the pasted 54-digit
+  number. No evidence that Revolut reads it. Revolut's Finnish pages describe only business-account bill scanning
+  (BillPay, OCR).
+
+Evidence about InterPay's own niche:
+
+- A Revolut community idea asking for PDF417 (HUB3) scanning was closed without being built. A later user wrote that
+  it was the only thing stopping them from moving fully to Revolut, and that they use a third-party app to read the
+  barcode.
+- The only UPN workaround found is a browser-based scanner that shows the details for retyping into Revolut.
+- Revolut's help center describes **creating a recipient from an uploaded file or photo**, probably the extraction
+  feature hinted at by `AttachExtractionTaskId` in the code. Not yet tested with a HUB3 bill; worth comparing with
+  InterPay, especially whether the reference comes through exactly.
+
+Of the two candidate formats, the Finnish virtual barcode is much simpler to add (fixed digit layout). PAY by square
+needs LZMA decompression but has reference implementations. Neither is worth adding unless such bills come up.
+
+Sources: [by square app](https://apps.apple.com/sk/app/by-square/id644318699),
+[PAY by square specification 1.2.0](https://www.sbaonline.sk/wp-content/uploads/2020/03/bysquare-PAYspecifications-1.2.0.pdf),
+[xseman/bysquare](https://awesome.ecosyste.ms/projects/github.com%2Fxseman%2Fbysquare),
+[Finnish bank bar code guide](https://www.finanssiala.fi/wp-content/uploads/2021/03/Bank_bar_code_guide.pdf),
+[OP payments](https://www.op.fi/web/aspa/ukk/laskut-ja-maksut),
+[Revolut community: PDF417 scanning](https://community.revolut.com/t/enable-2d-barcode-scanning-in-pdf417-format/238219),
+[Revolut community: 2D barcode scanner](https://community.revolut.com/t/2d-barcode-scanner/249424),
+[Revolut community: browser-based UPN scanner](https://community.revolut.com/t/qr-codes-for-outgoing-sepa-payments/68798/10),
+[Revolut help: recipient from file or photo](https://help.revolut.com/hr-HR/help/transfers/bank-transfers-getting-started/creating-beneficiary-from-file-or-photo-upload/).
+
 ## Decision
 
 Build the handoff on the EPC QR upload route:
