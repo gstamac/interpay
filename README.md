@@ -14,7 +14,7 @@ Any of these works:
 
 - **Camera:** open InterPay and point the camera at the code on the bill. The UPN code is a square QR code; the
   HUB3 code is a wide, flat barcode.
-- **PDF or picture on the phone:** in InterPay tap **Choose PDF or image** and pick the bill or a screenshot of it.
+- **PDF or picture on the phone:** in InterPay tap **From PDF** to pick the bill, or **From gallery** to pick a photo or screenshot of it.
 - **PDF attached to an email:** tap the attachment and choose **InterPay** from the list of apps. Tap
   **Just once**, not **Always**, so other PDFs still open in your normal viewer.
 - **Share:** from another app, share the PDF or picture and choose InterPay.
