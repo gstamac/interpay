@@ -11,7 +11,8 @@ captures/
 
 # Research artefacts that are large and reproducible
 research/*.apk
-research/revolut-decompiled/
+# Decompiled app output, anywhere in the repo (for example research/revolut-decompiled/)
+**/*-decompiled/
 
 # Real payment codes used for local testing contain personal data
 examples/
