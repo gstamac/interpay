@@ -89,7 +89,8 @@ fun ScanScreen(
         Surface(
             modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(16.dp),
             shape = RoundedCornerShape(16.dp),
-            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+            color = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
         ) {
             Text(
                 stringResource(R.string.scan_title),
