@@ -113,6 +113,34 @@ The route enum `qek0` lists the legacy paths. Payment-relevant ones:
 - **`feature/giro`** is Singapore GIRO direct debit, not German GiroCode.
 - **Fake or virtual camera.** Android has no public API for an ordinary app to register a system-wide camera. Hooking the camera needs root, would trip Revolut's tamper detection and cannot be shipped. Importing an image through the upload button gives the same result.
 - **Overlays** do not help, because the scanner reads camera frames, not the screen.
+- **Passing a QR image or its text to the scanner by deep link** is not possible.
+  - `payments-qr-scan` is handled by `yb12`, which checks only the first path segment and always opens the fixed `PaymentProfileFeatureConfig(QR_SCANNER)`. No query parameters are read. (The scanner belongs to the "payment profile" feature, hence its pay/receive switch.)
+  - The scanner's input types (`QrScannerInputData`, `QrFlowInputData`) hold only labels, a permission explanation and the starting tab, with no image, file or code text.
+  - `ExternalDeeplinkRoutingActivity` reads only the link, action, flags and `EXTRA_NOTIFICATION_TAG`, so attached data is ignored.
+  - Tapping upload and picking the image is therefore the shortest path.
+
+## Other apps checked
+
+### On the test phone (registered link handlers read with `dumpsys package`, APKs not decompiled)
+
+- **UniCredit Bank Slovenia** (`hr.asseco.android.jimba.mUCI.si` 26.6.102.0, Asseco JIMBA platform). Its only links are `https://www.unicreditbank.si/psd2/paymentID/<id>` and `/psd2/consentID/<id>` (verified app links), plus a token-activation action. These are PSD2 redirects for payments or consents already created by a licensed third-party provider, so they carry an ID and no payment data. No custom scheme and no share target. The app scans UPN QR codes itself but not HUB3.
+- **Flik** (`si.bankart.flik` 4.3.1). It has a custom scheme `si.bankart.flik://` with no host or path filter, Flik Pay links on `https://flikpay.mobilebankart.si/`, and Firebase sign-in callbacks. No share target. It does not pay to IBANs, and its scanner rejects UPN QR codes as incorrect (confirmed on device), so it cannot pay bills regardless of its links. Not decompiled.
+
+### Competitors (web research only, December 2026; not tested)
+
+None documents a deep link that prefills IBAN, amount and reference, and none was found to accept a shared image or PDF.
+
+| App | What it reads instead |
+|---|---|
+| N26 | EPC QR codes, including from a screenshot or photo |
+| Trade Republic | "Scannen" in transfers: photo of an invoice, an existing document, or a QR code (rolling out gradually) |
+| Wise | "Upload screenshot": PDF, PNG or JPEG, with AI filling in recipient and amount |
+| bunq | Invoice scanning from camera or gallery, possibly only on paid plans |
+| Vivid | EPC QR codes |
+
+N26, Vivid and bunq should accept the EPC image InterPay generates. Wise and Trade Republic may read a bill directly, but it is unknown whether they handle HUB3 and keep the reference exact.
+
+Sources: [mobiFlip on N26](https://www.mobiflip.de/shortnews/n26-qr-codes-als-bild-importieren/amp/), [GIGA on Trade Republic](https://www.giga.de/tech/neue-funktion-bei-trade-republic-darauf-haben-viele-kunden-gewartet--01M5YFKD8FH3YS08VG1GZ28BTM), [Wise blog](https://wise.com/gb/blog/upload-screenshot-invoice), [bunq help](https://help.bunq.com/articles/how-do-i-scan-or-upload-an-invoice), [Vivid help](https://help-business.vivid.money/en/articles/14638872-pay-by-scanning-a-qr-code).
 
 ## Decision
 
