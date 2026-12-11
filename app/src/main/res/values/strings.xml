@@ -11,23 +11,29 @@
 
     <!-- Review screen -->
     <string name="review_title">Review payment</string>
+    <string name="review_subtitle">Verify the payment details before opening Revolut</string>
+    <string name="not_set">Not set</string>
+    <string name="amount_not_set">Enter in Revolut</string>
+    <string name="amount_optional_hint">Leave empty to enter the amount in Revolut.</string>
+    <string name="copy_value">Copy %1$s</string>
+    <string name="copied">Copied</string>
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
     <string name="source_upn">Slovenian UPN QR</string>
     <string name="source_hub3">Croatian HUB3</string>
     <string name="field_recipient">Recipient</string>
     <string name="field_iban">IBAN</string>
-    <string name="field_amount">Amount (EUR)</string>
+    <string name="field_amount">Amount</string>
     <string name="field_reference">Reference</string>
     <string name="field_description">Description</string>
-    <string name="reference_hint">Sent to the recipient exactly as shown.</string>
-    <string name="description_hint">Not sent. Used as the reference only if there is no reference.</string>
-    <string name="amount_optional">Leave empty to enter the amount in Revolut.</string>
+    <string name="review_note">The reference is sent to the recipient exactly as shown. The description is not sent; it is used only if there is no reference. Tap a detail to change it.</string>
     <string name="error_name_required">Enter the recipient\'s name.</string>
     <string name="error_iban_invalid">This IBAN is not valid.</string>
     <string name="error_amount_invalid">Enter an amount above 0, with at most two decimals.</string>
     <string name="qr_preview_description">EPC QR code with the payment details</string>
-    <string name="qr_preview_caption">This is the code Revolut will read.</string>
     <string name="open_in_revolut">Open in Revolut</string>
-    <string name="revolut_steps">In Revolut, tap the upload button and choose the newest image. Revolut then offers to save the recipient and shows the payment for you to confirm.</string>
+    <string name="revolut_steps">In Revolut, tap Upload and choose the newest image. Save the recipient, then check and confirm the payment.</string>
     <string name="get_revolut">Get Revolut</string>
     <string name="scan_another">Scan another code</string>
     <string name="storage_permission_denied">Permission to save the image is needed to hand the payment to Revolut.</string>
