@@ -12,3 +12,6 @@ captures/
 # Research artefacts that are large and reproducible
 research/*.apk
 research/revolut-decompiled/
+
+# Real payment codes used for local testing contain personal data
+examples/
