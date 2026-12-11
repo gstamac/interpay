@@ -155,7 +155,7 @@ Done: EPC QR tested and gallery upload confirmed (see above); APK decompiled and
 
 Still to verify on a device with the InterPay app:
 
-1. ~~Which Revolut field receives the reference.~~ Confirmed on device: the EPC unstructured remittance (line 11) appears as Revolut's Reference field. The reference is sent to the recipient as the SEPA remittance information, so InterPay puts only the reference from the code there and never appends the description. Still to verify: a Croatian `HR00 …` reference, and an `RF` reference in line 10.
+1. ~~Which Revolut field receives the reference.~~ Confirmed on device: the EPC unstructured remittance (line 11) appears as Revolut's Reference field. The reference is sent to the recipient as the SEPA remittance information, so InterPay puts only the reference from the code there and never appends the description. Confirmed end to end with a real Croatian HUB3 bill (payment model `HR01`): InterPay read the barcode, Revolut accepted the uploaded EPC image, and a 1 EUR test payment was sent with the code's reference. Still to verify: what the recipient's bank shows as the reference, a real Slovenian UPN bill (`SI00 …`; only synthetic UPN data has been tried), and an `RF` reference in line 10.
 2. Amounts such as `0.10`, `1234.56` and `999999.99`, and names with accents (č, š, ž, đ).
 3. The `remittance/select-destination/SI?amount=1234&show_transfer_methods=true` link: whether it lands on the Slovenia transfer methods, and whether `1234` means 12.34 or 1234.
 
