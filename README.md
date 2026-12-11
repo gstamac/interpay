@@ -1,6 +1,64 @@
 # InterPay
 
-InterPay is an Android app built with Jetpack Compose and Material 3 for easy payments with QR and bar codes. First version will be able to read Slovenian UPN QR code and Croatian HUB3 code and will open Revolut app with prefilled data from those codes to execute the payment.
+InterPay is an Android app for paying bills with Revolut. It reads the payment code printed on a Slovenian
+(UPN QR) or Croatian (HUB3) bill and hands the recipient, IBAN, amount and reference to Revolut, so you do not
+have to type them. Revolut cannot read these codes itself.
+
+## Using InterPay
+
+You need Android 8 or later, the Revolut app, and a bill in euro.
+
+### 1. Get the bill into InterPay
+
+Any of these works:
+
+- **Camera:** open InterPay and point the camera at the code on the bill. The UPN code is a square QR code; the
+  HUB3 code is a wide, flat barcode.
+- **PDF or picture on the phone:** in InterPay tap **Choose PDF or image** and pick the bill or a screenshot of it.
+- **PDF attached to an email:** tap the attachment and choose **InterPay** from the list of apps. Tap
+  **Just once**, not **Always**, so other PDFs still open in your normal viewer.
+- **Share:** from another app, share the PDF or picture and choose InterPay.
+
+InterPay looks through up to 10 pages of a PDF and stops at the first payment code it finds.
+
+### 2. Check the payment
+
+The review screen shows what was read. You can change any field before paying.
+
+- **Recipient** and **IBAN** must be filled in. The IBAN is checked and marked red if it is wrong.
+- **Amount** may be left empty; you then enter it in Revolut.
+- **Reference** is sent to the recipient exactly as shown, for example `SI00 1234-56` or `HR01 1234567-89`.
+  Billers often match payments by it, so change it only if you know it is wrong.
+- **Description** is not sent. It is used as the reference only when the bill has no reference.
+
+The QR code at the bottom is what Revolut will read.
+
+### 3. Pay in Revolut
+
+1. Tap **Open in Revolut**. InterPay saves the QR code as a picture and opens Revolut's QR scanner.
+2. In Revolut, tap the **upload** button at the bottom of the scanner and choose the newest picture,
+   `interpay-payment-qr`.
+3. Revolut offers to save the recipient. Save it.
+4. Revolut then opens the payment with the amount and reference filled in. Check it and confirm.
+
+When you go back to InterPay, the saved picture is deleted, because it contains the IBAN. InterPay keeps no
+payment details.
+
+### If something goes wrong
+
+| Message or problem | What to do |
+|---|---|
+| "This is not a Slovenian UPN QR code or a Croatian HUB3 barcode" | The code is something else, for example a web link. Look for the payment code on the bill. |
+| "No payment code found in this file" | The PDF or picture has no readable code. Try the camera on a printout or a sharper screenshot. |
+| "This file could not be read" | The PDF is damaged or password protected. Open it in a PDF viewer and take a screenshot of the code. |
+| "The IBAN in this code is not valid" | The code is damaged or wrong. Check the IBAN printed on the bill and type it in. |
+| "Only payments in euro are supported" | The bill is in another currency, which a SEPA transfer cannot pay. |
+| "Revolut is not installed" | Install Revolut with **Get Revolut**, then try again. |
+| Revolut does not recognise the picture | Make sure you picked `interpay-payment-qr`, the newest picture. |
+| Every PDF now opens in InterPay | You chose **Always**. In Android Settings open Apps, InterPay, Open by default, and clear the defaults. |
+
+On Android 8 and 9, InterPay asks once for permission to save pictures. It needs it to hand the payment to
+Revolut.
 
 ## Architecture overview
 
