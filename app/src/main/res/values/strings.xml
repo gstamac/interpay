@@ -1,0 +1,43 @@
+<resources>
+    <string name="app_name">InterPay</string>
+
+    <!-- Scan screen -->
+    <string name="scan_title">Scan payment code</string>
+    <string name="scan_hint">Point the camera at a Slovenian UPN QR code or a Croatian HUB3 barcode.</string>
+    <string name="scan_choose_image">Choose image</string>
+    <string name="camera_permission_needed">Camera access is needed to scan payment codes. You can also choose a picture or screenshot instead.</string>
+    <string name="camera_allow">Allow camera</string>
+
+    <!-- Review screen -->
+    <string name="review_title">Review payment</string>
+    <string name="source_upn">Slovenian UPN QR</string>
+    <string name="source_hub3">Croatian HUB3</string>
+    <string name="field_recipient">Recipient</string>
+    <string name="field_iban">IBAN</string>
+    <string name="field_amount">Amount (EUR)</string>
+    <string name="field_reference">Reference</string>
+    <string name="field_description">Description</string>
+    <string name="reference_hint">Sent to the recipient exactly as shown.</string>
+    <string name="description_hint">Not sent. Used as the reference only if there is no reference.</string>
+    <string name="amount_optional">Leave empty to enter the amount in Revolut.</string>
+    <string name="error_name_required">Enter the recipient\'s name.</string>
+    <string name="error_iban_invalid">This IBAN is not valid.</string>
+    <string name="error_amount_invalid">Enter an amount above 0, with at most two decimals.</string>
+    <string name="qr_preview_description">EPC QR code with the payment details</string>
+    <string name="qr_preview_caption">This is the code Revolut will read.</string>
+    <string name="open_in_revolut">Open in Revolut</string>
+    <string name="revolut_steps">In Revolut, tap the upload button and choose the newest image. Revolut then offers to save the recipient and shows the payment for you to confirm.</string>
+    <string name="get_revolut">Get Revolut</string>
+    <string name="scan_another">Scan another code</string>
+    <string name="storage_permission_denied">Permission to save the image is needed to hand the payment to Revolut.</string>
+
+    <!-- Notices -->
+    <string name="notice_not_supported">This is not a Slovenian UPN QR code or a Croatian HUB3 barcode.</string>
+    <string name="notice_malformed">The code is damaged or incomplete.</string>
+    <string name="notice_invalid_iban">The IBAN in this code is not valid.</string>
+    <string name="notice_unsupported_currency">Only payments in euro are supported.</string>
+    <string name="notice_no_code_in_image">No payment code found in this image.</string>
+    <string name="notice_image_unreadable">This image could not be read.</string>
+    <string name="notice_revolut_missing">Revolut is not installed.</string>
+    <string name="notice_save_failed">The QR image could not be saved.</string>
+</resources>

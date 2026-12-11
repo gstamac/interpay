@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Three finder squares, a hint of a QR code, kept inside the 66dp safe zone. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,30h18v18h-18z M36,36v6h6v-6z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M60,30h18v18h-18z M66,36v6h6v-6z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,60h18v18h-18z M36,66v6h6v-6z" />
+    <path
+        android:fillColor="#4FC3F7"
+        android:pathData="M60,60h8v8h-8z M70,70h8v8h-8z M60,72h6v6h-6z M72,60h6v6h-6z" />
+</vector>
