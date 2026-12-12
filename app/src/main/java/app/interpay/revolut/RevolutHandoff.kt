@@ -15,7 +15,7 @@ class RevolutHandoff(private val context: Context, private val store: QrImageSto
     fun prepare(payment: PaymentData): Result {
         if (!RevolutLauncher.isInstalled(context)) return Result.REVOLUT_MISSING
         if (EpcPayload.problems(payment).isNotEmpty()) return Result.SAVE_FAILED
-        val bitmap = QrBitmap.render(EpcPayload.build(payment), QR_SIZE_PX)
+        val bitmap = QrBitmap.renderWithWave(EpcPayload.build(payment), QR_SIZE_PX)
         return if (store.save(bitmap) != null) Result.SUCCESS else Result.SAVE_FAILED
     }
 

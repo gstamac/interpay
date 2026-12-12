@@ -125,7 +125,7 @@ Library versions are pinned to the newest ones that build with compileSdk 36: Co
 adb pair 192.168.88.101:34037
 ```
 ```bash
-adb connect 192.168.88.101:40851
+adb connect 192.168.88.101:41893
 $device = adb devices | Select-String '^192.168.88.101:\d+\s+device$' | ForEach-Object { ($_.Line -split '\s+')[0] } | Select-Object -First 1
 echo "Selected device $device"
 ```
