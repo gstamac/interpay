@@ -13,8 +13,10 @@ object QrBitmap {
 
     /**
      * The QR code with the app's EU-blue wave and yellow stripe below it, so the user can spot it in the gallery.
-     * Revolut reads this layout from an upload, but not a frame around the code: keep the sides and top plain white.
-     * Tested on a phone with a wave as tall as 16% of the code, its top edge touching the code's quiet zone.
+     * Revolut 10.159 reads this layout from an upload. The wave stays outside the code's white quiet zone.
+     *
+     * If Revolut was left on a payment screen, its scanner rejects every uploaded image, this one and a plain code
+     * alike, until the user goes back to Revolut's home screen. A failed upload is no evidence against the image.
      */
     fun renderWithWave(content: String, sizePx: Int): Bitmap {
         val qr = render(content, sizePx)
